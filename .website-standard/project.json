@@ -1,0 +1,36 @@
+{
+  "mode": "change",
+  "scope": [
+    "/v2"
+  ],
+  "phase": "release",
+  "revision": "v2-work-01",
+  "reference": "JMR public site inspected in prior turn; Faith existing brand and project library",
+  "decisions": [
+    "light route-scoped redesign",
+    "Manrope and Inter",
+    "preserve home and NexLink root script",
+    "noindex review route",
+    "reuse existing email receiver"
+  ],
+  "capabilities": {
+    "shell": true,
+    "browser": "available",
+    "destination": "unverified",
+    "skillScripts": "cloud skill source not readable as local directory"
+  },
+  "blockers": [
+    "booking domain not yet verified; user clarification pending",
+    "real email delivery not tested"
+  ],
+  "nextAction": "publish isolated /v2 and verify production HTTP",
+  "baseline": "npm run build passed at 2c624c6; legacy type/lint bypass remains existing",
+  "foundation": "Component contracts completed; hero/nav inspected at 1440/390/320. No horizontal overflow, mobile menu opens, NexLink appears once in head.",
+  "verification": {
+    "build": "production build passed",
+    "browser": "Chromium local production at 1440/768/390/320; responsive/images/initial scroll/navigation/metadata/tag/form/FAQ/preferences passed",
+    "regression": "home and contact HTTP 200; original page/layout sources unchanged",
+    "formDelivery": "requests intercepted; real email delivery unverified",
+    "types": "existing legacy diagnostics only; not a clean full typecheck"
+  }
+}

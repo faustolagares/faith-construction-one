@@ -1,0 +1,41 @@
+{
+  "environment": "local production build; Chromium; requests intercepted",
+  "checks": [
+    {
+      "name": "responsive, images, initial scroll, metadata and tag 1440",
+      "passed": true
+    },
+    {
+      "name": "responsive, images, initial scroll, metadata and tag 768",
+      "passed": true
+    },
+    {
+      "name": "responsive, images, initial scroll, metadata and tag 390",
+      "passed": true
+    },
+    {
+      "name": "responsive, images, initial scroll, metadata and tag 320",
+      "passed": true
+    },
+    {
+      "name": "filter, preselection, steps, Back preservation, validation, SMS defaults",
+      "passed": true
+    },
+    {
+      "name": "intercepted form success (no email sent)",
+      "passed": true
+    },
+    {
+      "name": "intercepted form partial (no email sent)",
+      "passed": true
+    },
+    {
+      "name": "intercepted form error (no email sent)",
+      "passed": true
+    },
+    {
+      "name": "FAQ and cookie preferences",
+      "passed": true
+    }
+  ]
+}

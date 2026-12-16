@@ -23,6 +23,7 @@ interface ContactPayload {
   privacyAccepted?: boolean;
   marketingOptIn?: boolean;
   smsConsent?: boolean;
+  source?: string;
 }
 
 const BUDGET_LABELS: Record<string, string> = {
@@ -93,8 +94,9 @@ export async function POST(request: Request) {
   const consentAt = new Date();
   const consentIp = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   // The record carriers may ask for: who agreed, to which wording, when and from where.
+  const formSource = payload.source === "/v2" ? "/v2" : "/contact";
   const smsConsentRecord = smsConsent
-    ? `Opted in · ${phone} · wording ${SMS_CONSENT_VERSION} · ${consentAt.toISOString()} · IP ${consentIp} · /contact form`
+    ? `Opted in · ${phone} · wording ${SMS_CONSENT_VERSION} · ${consentAt.toISOString()} · IP ${consentIp} · ${formSource} form`
     : "Not opted in";
   if (smsConsent) console.info("SMS consent", { phone, email, wording: SMS_CONSENT_VERSION, at: consentAt.toISOString(), ip: consentIp });
 
