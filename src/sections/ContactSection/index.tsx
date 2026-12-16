@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { heroFadeUp, heroStagger, fadeLeft, viewport } from "@/lib/motion";
+import { SMS_BRAND, SMS_NUMBER_DISPLAY, SMS_NUMBER_E164, SMS_PURPOSE } from "@/lib/smsProgram";
 
 const SERVICES = [
   "Paver Installation",
@@ -46,6 +47,7 @@ export const ContactSection = () => {
   const [fields, setFields] = useState({ name: "", phone: "", email: "", message: "" });
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -57,6 +59,10 @@ export const ContactSection = () => {
     if (status === "submitting") return;
     if (!privacyAccepted) {
       setErrorMsg("Please agree to the Privacy Policy to continue.");
+      return;
+    }
+    if (smsConsent && !fields.phone.trim()) {
+      setErrorMsg("Enter your phone number to receive text messages.");
       return;
     }
     setStatus("submitting");
@@ -76,6 +82,7 @@ export const ContactSection = () => {
           timeline,
           privacyAccepted,
           marketingOptIn,
+          smsConsent,
         }),
       });
 
@@ -91,6 +98,7 @@ export const ContactSection = () => {
       setTimeline("");
       setPrivacyAccepted(false);
       setMarketingOptIn(false);
+      setSmsConsent(false);
     } catch (err) {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -125,6 +133,15 @@ export const ContactSection = () => {
                 <div>
                   <div className="text-[11px] font-bold tracking-[2px] uppercase text-slate-900/45 mb-1">Email</div>
                   <a href="mailto:hello@faithconstructionone.com" className="text-slate-900 text-[15px] font-medium hover:text-red-600 transition-colors">hello@faithconstructionone.com</a>
+                </div>
+              </div>
+              <div className="flex items-start gap-x-4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-red-600 mt-0.5 shrink-0">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <div>
+                  <div className="text-[11px] font-bold tracking-[2px] uppercase text-slate-900/45 mb-1">Call or Text</div>
+                  <a href={`tel:${SMS_NUMBER_E164}`} className="text-slate-900 text-[15px] font-medium hover:text-red-600 transition-colors">{SMS_NUMBER_DISPLAY}</a>
                 </div>
               </div>
               <div className="flex items-start gap-x-4">
@@ -177,7 +194,7 @@ export const ContactSection = () => {
                   </div>
                   <div>
                     <label htmlFor="phone" className={labelCls}>Phone</label>
-                    <input id="phone" name="phone" type="tel" required value={fields.phone} onChange={onChange} placeholder="(904) 000-0000" className={inputCls} />
+                    <input id="phone" name="phone" type="tel" autoComplete="tel" value={fields.phone} onChange={onChange} placeholder="(904) 000-0000" className={inputCls} />
                   </div>
                 </div>
                 <div>
@@ -289,6 +306,29 @@ export const ContactSection = () => {
                       Privacy Policy
                     </Link>{" "}
                     and authorize Faith Construction One to contact me about my project.
+                  </span>
+                </label>
+                <label className="flex items-start gap-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    name="smsConsent"
+                    checked={smsConsent}
+                    onChange={(e) => setSmsConsent(e.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-red-600"
+                  />
+                  <span className="text-slate-900/65 text-[13px] leading-[1.6] group-hover:text-slate-900 transition-colors">
+                    Text messages (optional): I agree to receive text messages from {SMS_BRAND} {SMS_PURPOSE}, at the
+                    phone number provided above. Message frequency varies. Message and data rates may apply. Reply STOP
+                    to opt out or HELP for help. Consent is not a condition of purchase. We will not share your mobile
+                    information with third parties for promotional or marketing purposes. See our{" "}
+                    <Link to="/sms-terms" className="text-red-600 hover:text-red-500 underline underline-offset-2">
+                      SMS Terms
+                    </Link>{" "}
+                    and{" "}
+                    <Link to="/privacy" className="text-red-600 hover:text-red-500 underline underline-offset-2">
+                      Privacy Policy
+                    </Link>
+                    .
                   </span>
                 </label>
                 <label className="flex items-start gap-x-3 cursor-pointer group">

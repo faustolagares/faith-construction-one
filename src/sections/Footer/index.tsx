@@ -55,6 +55,7 @@ export const Footer = () => {
               items={[
                 { text: "Privacy Policy", href: "/privacy" },
                 { text: "Terms of Service", href: "/terms" },
+                { text: "SMS Terms", href: "/sms-terms" },
                 { text: "Cookie Policy", href: "/cookies" },
                 { text: "Data Deletion", href: "/data-deletion" },
                 { text: "Do Not Sell", href: "/do-not-sell" },

@@ -6,7 +6,7 @@ import {
   LegalSection,
 } from "@/components/LegalProse";
 
-const LAST_UPDATED = "May 23, 2026";
+const LAST_UPDATED = "December 16, 2026";
 
 export const TermsPage = () => (
   <LegalPageLayout
@@ -48,6 +48,16 @@ export const TermsPage = () => (
         contract. We will review your information and contact you to discuss
         your project. Any quote or proposal we provide is subject to on-site
         evaluation and formal acceptance.
+      </LegalParagraph>
+    </LegalSection>
+
+    <LegalSection title="Text Messages">
+      <LegalParagraph>
+        If you opt in to text messages on our contact form, our{" "}
+        <LegalLink to="/sms-terms">SMS Terms</LegalLink> apply: what we send,
+        message frequency, message and data rates, and how to stop (reply STOP)
+        or get help (reply HELP). Consent to text messages is optional and not a
+        condition of purchase.
       </LegalParagraph>
     </LegalSection>
 
