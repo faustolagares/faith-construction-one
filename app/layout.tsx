@@ -55,6 +55,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${spaceGrotesk.variable}`}>
       <head>
+        {/* Required site-wide NexLink tag. Keep in the head of every page. */}
+        <script async src="https://nexlink.me/t/tag.js" data-site="nl_clvffdil3izrbk5mtzy4"></script>
         {/* Google Consent Mode v2 — defaults before GTM loads */}
         <Script id="consent-default" strategy="beforeInteractive">
           {`
