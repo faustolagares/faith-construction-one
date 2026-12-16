@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import CustomerConfirmationEmail from "../../../emails/CustomerConfirmationEmail";
 import AdminNotificationEmail from "../../../emails/AdminNotificationEmail";
+import { SMS_CONSENT_VERSION } from "../../../src/lib/smsProgram";
 
 export const runtime = "nodejs";
 
@@ -21,6 +22,7 @@ interface ContactPayload {
   message?: string;
   privacyAccepted?: boolean;
   marketingOptIn?: boolean;
+  smsConsent?: boolean;
 }
 
 const BUDGET_LABELS: Record<string, string> = {
@@ -67,8 +69,13 @@ export async function POST(request: Request) {
   const timelineRaw = clean(payload.timeline, 40);
   const message = clean(payload.message, 4000);
 
-  if (!name || !email || !phone) {
-    return Response.json({ error: "Name, email, and phone are required" }, { status: 400 });
+  // The phone is optional: carriers read a required phone field as forced SMS opt-in.
+  if (!name || !email) {
+    return Response.json({ error: "Name and email are required" }, { status: 400 });
+  }
+  const smsConsent = payload.smsConsent === true;
+  if (smsConsent && !phone) {
+    return Response.json({ error: "Enter your phone number to receive text messages." }, { status: 400 });
   }
   if (payload.privacyAccepted !== true) {
     return Response.json({ error: "Privacy Policy acceptance is required" }, { status: 400 });
@@ -83,7 +90,15 @@ export async function POST(request: Request) {
     TIMELINE_LABELS[timelineRaw] || (timelineRaw ? timelineRaw : undefined);
   const marketingOptIn = payload.marketingOptIn === true;
 
-  const submittedAt = new Date().toLocaleString("en-US", {
+  const consentAt = new Date();
+  const consentIp = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  // The record carriers may ask for: who agreed, to which wording, when and from where.
+  const smsConsentRecord = smsConsent
+    ? `Opted in · ${phone} · wording ${SMS_CONSENT_VERSION} · ${consentAt.toISOString()} · IP ${consentIp} · /contact form`
+    : "Not opted in";
+  if (smsConsent) console.info("SMS consent", { phone, email, wording: SMS_CONSENT_VERSION, at: consentAt.toISOString(), ip: consentIp });
+
+  const submittedAt = consentAt.toLocaleString("en-US", {
     timeZone: "America/New_York",
     dateStyle: "medium",
     timeStyle: "short",
@@ -119,7 +134,7 @@ export async function POST(request: Request) {
       replyTo: email,
       react: AdminNotificationEmail({
         name, email, phone, service, budget, timeline, message, submittedAt,
-        siteUrl: SITE_URL, marketingOptIn,
+        siteUrl: SITE_URL, marketingOptIn, smsConsentRecord,
       }),
     },
     { idempotencyKey: `contact-admin/${idempotencyBase}` },

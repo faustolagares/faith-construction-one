@@ -6,7 +6,7 @@ import {
   LegalSection,
 } from "@/components/LegalProse";
 
-const LAST_UPDATED = "May 23, 2026";
+const LAST_UPDATED = "December 16, 2026";
 
 export const PrivacyPage = () => (
   <LegalPageLayout
@@ -42,9 +42,14 @@ export const PrivacyPage = () => (
             <LegalLink to="/cookies">Cookie Policy</LegalLink>).
           </>,
           <>
-            <strong>Communications</strong> — if you email or call us, we keep
+            <strong>Communications</strong> — if you email, call, or text us, we keep
             records of those communications to respond to your inquiry and
             provide our services.
+          </>,
+          <>
+            <strong>Text message consent</strong> — if you check the optional
+            text message box on our contact form, we record your phone number,
+            the date and time, and the wording you agreed to.
           </>,
         ]}
       />
@@ -55,6 +60,7 @@ export const PrivacyPage = () => (
         items={[
           "Respond to project inquiries and provide estimates",
           "Send transactional emails confirming we received your request",
+          "Send text messages about your project, appointments, and support, only if you opted in",
           "Improve our website, services, and customer experience",
           "Measure marketing performance and website analytics (with your consent where required)",
           "Comply with legal obligations and protect against fraud or abuse",
@@ -94,12 +100,35 @@ export const PrivacyPage = () => (
             <strong>Vercel</strong> — website hosting and serverless API
             functions
           </>,
+          <>
+            <strong>NexLink and its telecommunications carriers</strong> — sending
+            and receiving the text messages you opted in to
+          </>,
         ]}
       />
       <LegalParagraph>
         These providers may process data in the United States or other
         countries. We require them to handle data in accordance with applicable
         law and our instructions.
+      </LegalParagraph>
+    </LegalSection>
+
+    <LegalSection id="sms" title="Text Messages (SMS)">
+      <LegalParagraph>
+        If you opt in, Faith Construction One sends text messages about your
+        project request, estimates, appointment scheduling and reminders,
+        project updates, and customer support. We do not send marketing text
+        messages. Message frequency varies. Message and data rates may apply.
+        Reply STOP to opt out or HELP for help. See our{" "}
+        <LegalLink to="/sms-terms">SMS Terms</LegalLink>.
+      </LegalParagraph>
+      <LegalParagraph>
+        We will not share your mobile information with third parties or
+        affiliates for marketing or promotional purposes. All the categories of
+        information and sharing described in this Privacy Policy exclude text
+        messaging originator opt-in data and consent; this information will not
+        be shared with any third parties, except the service providers that
+        deliver our text messages to you.
       </LegalParagraph>
     </LegalSection>
 

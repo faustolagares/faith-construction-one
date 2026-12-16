@@ -23,6 +23,8 @@ interface AdminNotificationEmailProps {
   submittedAt?: string;
   siteUrl?: string;
   marketingOptIn?: boolean;
+  /** SMS consent as recorded by the contact API (opted in, wording version, time, IP), or "Not opted in". */
+  smsConsentRecord?: string;
 }
 
 const SITE_URL = "https://www.faithconstructionone.com";
@@ -54,6 +56,7 @@ export default function AdminNotificationEmail({
   submittedAt,
   siteUrl = SITE_URL,
   marketingOptIn,
+  smsConsentRecord,
 }: AdminNotificationEmailProps) {
   return (
     <Html lang="en">
@@ -269,6 +272,7 @@ export default function AdminNotificationEmail({
               label="Marketing"
               value={marketingOptIn ? "Opted in" : "Not opted in"}
             />
+            <DetailRow label="Text (SMS)" value={smsConsentRecord ?? "Not opted in"} />
 
             {message ? (
               <>
